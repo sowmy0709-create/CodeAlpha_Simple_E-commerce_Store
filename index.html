@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopMart</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#121212;
+}
+
+header{
+    background:#1f1f1f;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+#search{
+    padding:10px;
+    width:250px;
+    border:none;
+    border-radius:5px;
+    outline:none;
+}
+
+.cart{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:30px;
+}
+
+.product{
+    background:#2a2a2a;
+    color:white;
+    width:260px;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.product img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product h3{
+    margin:10px 0;
+}
+
+.product p{
+    color:#00c896;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.product span{
+    display:block;
+    margin-bottom:10px;
+}
+
+button{
+    background:#00c896;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00a67d;
+}
+
+footer{
+    background:#1f1f1f;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🛍 ShopMart</h1>
+
+    <input type="text" id="search" placeholder="Search Products...">
+
+    <div class="cart">
+        🛒 Cart: <span id="cart-count">0</span>
+    </div>
+</header>
+
+<section class="products">
+
+    <div class="product">
+        <img src="watch.jpg" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p>₹1999</p>
+        <span>⭐⭐⭐⭐☆</span>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="headphones.jpg" alt="Headphones">
+        <h3>Headphones</h3>
+        <p>₹1499</p>
+        <span>⭐⭐⭐⭐⭐</span>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="mobile.jpg" alt="Mobile Phone">
+        <h3>Mobile Phone</h3>
+        <p>₹15999</p>
+        <span>⭐⭐⭐⭐☆</span>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="laptop.jpg" alt="Laptop">
+        <h3>Laptop</h3>
+        <p>₹49999</p>
+        <span>⭐⭐⭐⭐⭐</span>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 ShopMart | All Rights Reserved</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addToCart() {
+    cartCount++;
+    document.getElementById("cart-count").innerText = cartCount;
+    alert("Product Added To Cart!");
+}
+
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("keyup", function () {
+
+    let filter = searchInput.value.toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+
+        let productName = product.querySelector("h3").textContent.toLowerCase();
+
+        if(productName.includes(filter)){
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
